@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Clone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #3b4a54;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 500px;
+            height: 90vh;
+            background-color: #111b21;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header {
+            background-color: #202c33;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #2a3942;
+        }
+        
+        .header img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 15px;
+            background-color: #6a7175;
+        }
+        
+        .header-info {
+            flex-grow: 1;
+        }
+        
+        .header-info h2 {
+            color: #e9edef;
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        .header-info p {
+            color: #8696a0;
+            font-size: 13px;
+        }
+        
+        .header-icons {
+            color: #aebac1;
+            display: flex;
+            gap: 20px;
+        }
+        
+        .chat-container {
+            flex-grow: 1;
+            padding: 20px 15px;
+            overflow-y: auto;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23111b21' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            background-color: #0b141a;
+        }
+        
+        .message {
+            max-width: 65%;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-size: 15px;
+            position: relative;
+            word-wrap: break-word;
+        }
+        
+        .message.received {
+            background-color: #2a3942;
+            color: #e9edef;
+            align-self: flex-start;
+            border-top-left-radius: 0;
+        }
+        
+        .message.sent {
+            background-color: #005c4b;
+            color: #e9edef;
+            align-self: flex-end;
+            margin-left: auto;
+            border-top-right-radius: 0;
+        }
+        
+        .message-info {
+            text-align: right;
+            font-size: 11px;
+            color: #8696a0;
+            margin-top: 3px;
+        }
+        
+        .typing-indicator {
+            background-color: #2a3942;
+            color: #8696a0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            align-self: flex-start;
+            font-size: 13px;
+            display: inline-block;
+            max-width: 65%;
+        }
+        
+        .input-area {
+            background-color: #202c33;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        #username {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 20px;
+            background-color: #2a3942;
+            color: #e9edef;
+            font-size: 14px;
+            outline: none;
+        }
+        
+        #username::placeholder {
+            color: #8696a0;
+        }
+        
+        .message-input-container {
+            display: flex;
+            align-items: center;
+            background-color: #2a3942;
+            border-radius: 20px;
+            padding: 0 5px;
+            flex-grow: 1;
+        }
+        
+        #messageInput {
+            flex-grow: 1;
+            padding: 12px 15px;
+            border: none;
+            background: transparent;
+            color: #e9edef;
+            font-size: 14px;
+            outline: none;
+        }
+        
+        #messageInput::placeholder {
+            color: #8696a0;
+        }
+        
+        .input-icons {
+            color: #8696a0;
+            display: flex;
+            gap: 10px;
+            padding: 0 5px;
+        }
+        
+        #sendBtn {
+            background-color: #005c4b;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        #sendBtn:hover {
+            background-color: #017561;
+        }
+        
+        .chat-title {
+            text-align: center;
+            color: #e9edef;
+            margin-bottom: 15px;
+            font-weight: 300;
+            font-size: 14px;
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #8696a0;
+            font-size: 12px;
+            margin: 15px 0;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #2a3942;
+        }
+        
+        .divider::before {
+            margin-right: 10px;
+        }
+        
+        .divider::after {
+            margin-left: 10px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                width: 100%;
+                height: 100vh;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23005c4b'/%3E%3Ctext x='50' y='65' font-size='50' text-anchor='middle' fill='%23fff'%3EW%3C/text%3E%3C/svg%3E" alt="WhatsApp Logo">
+            <div class="header-info">
+                <h2>WhatsApp Group</h2>
+                <p>Online</p>
+            </div>
+            <div class="header-icons">
+                <i class="fas fa-search"></i>
+                <i class="fas fa-ellipsis-vertical"></i>
+            </div>
+        </div>
+        
+        <div class="chat-title">Your personal messages are secured with end-to-end encryption</div>
+        <div class="divider">TODAY</div>
+        
+        <div class="chat-container" id="chat">
+            <!-- Messages will be added here dynamically -->
+        </div>
+        
+        <div id="typing" class="typing-indicator"></div>
+        
+        <div class="input-area">
+            <div class="input-icons">
+                <i class="far fa-face-smile"></i>
+                <i class="fas fa-paperclip"></i>
+            </div>
+            <div class="message-input-container">
+                <input type="text" id="messageInput" placeholder="Type a message">
+            </div>
+            <button id="sendBtn">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+        
+        <input type="text" id="username" placeholder="Enter your name">
+    </div>
+
+    <script>
+        roomName = "{{room_name}}";
+        const socket = new WebSocket(`ws://127.0.0.1:8000/ws/chatting/${roomName}/`)
+
+        const chatBox = document.getElementById("chat")
+        const typingBox = document.getElementById("typing")
+        const messageBox = document.getElementById("messageInput")
+
+        const sendBtn = document.getElementById("sendBtn")
+
+        socket.onopen = () =>{
+            console.log("Server connected")
+        }
+
+        socket.onmessage = (event) =>{
+           const data = JSON.parse(event.data)
+
+           if(data.type === "message"){
+                const msgElement = document.createElement("div");
+                msgElement.classList.add("message");
+                
+                // Check if message is from current user
+                const currentUsername = document.getElementById("username").value.trim();
+                if (data.username === currentUsername) {
+                    msgElement.classList.add("sent");
+                } else {
+                    msgElement.classList.add("received");
+                }
+                
+                msgElement.innerHTML = `
+                    <div class="message-text">${data.message}</div>
+                    <div class="message-info">${data.username} • Just now</div>
+                `;
+                
+                chatBox.appendChild(msgElement);
+                typingBox.textContent = "";
+                
+                // Scroll to bottom
+                chatBox.scrollTop = chatBox.scrollHeight;
+           }
+
+           if(data.type === "typing"){
+                typingBox.textContent = `${data.username} is typing...`;
+                setTimeout(() => typingBox.textContent = "", 3000);
+           }
+        };
+
+        sendBtn.onclick = () =>{
+            const username = document.getElementById("username").value.trim();
+            const message = messageBox.value.trim();
+
+            if(username && message){
+                socket.send(JSON.stringify({
+                    action : "message",
+                    username:username,
+                    message:message
+                }));
+                messageBox.value="";
+            }
+        };
+
+        messageBox.addEventListener("input",()=>{
+            const username = document.getElementById("username").value.trim()
+            if (username){
+                socket.send(JSON.stringify({
+                    action : "typing",
+                    username : username
+                }))
+            }
+        })
+        
+        // Allow sending message with Enter key
+        messageBox.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") {
+                sendBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>
